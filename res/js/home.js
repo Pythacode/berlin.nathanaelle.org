@@ -114,6 +114,12 @@ async function display_post(id) {
     usernameSpan.innerText = data["user"];
     descDiv.innerHTML = data["desc"];
 
+    window.umami.track('display post', {
+      postid: id,
+      postType: img.tagName,
+      author: data["user"]
+    });
+
     show_comment(data["comments"])
     
     overlay.style.display = 'block';
